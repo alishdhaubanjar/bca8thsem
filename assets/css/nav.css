@@ -1,0 +1,71 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap');
+
+html, body{
+    font-family: 'Inter', "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    -webkit-font-smoothing:antialiased;
+    -moz-osx-font-smoothing:grayscale;
+    font-size:16px;
+    color:var(--text, #021014);
+}
+
+.sidebar{position:fixed;left:0;top:0;width:220px;background:#ffffff;border-right:1px solid rgba(11,30,33,0.04);padding:2rem 1.25rem;display:flex;flex-direction:column;height:100vh;overflow:hidden}
+.sidebar{transition:width .22s ease, transform .25s ease, box-shadow .18s ease}
+.sidebar .logo{font-weight:700;margin-bottom:1.25rem;font-size:1.1rem;color:var(--accent)}
+.sidebar ul{list-style:none;padding:0;margin:1rem 0}
+.sidebar .sidebar-top{display:flex;align-items:center;justify-content:space-between;margin-bottom:1rem}
+.sidebar .logo{font-weight:800;margin:0;color:var(--accent);font-size:1.18rem;display:flex;align-items:center;gap:.5rem;letter-spacing:0.2px}
+.sidebar .logo .logo-mark{display:inline-flex;align-items:center;justify-content:center;color:var(--accent)}
+.sidebar .logo .logo-mark svg{width:20px;height:20px;stroke:currentColor;fill:none}
+.sidebar .logo .logo-text{font-weight:800;font-size:1.05rem}
+.sidebar .logo .logo-img{width:28px;height:28px;border-radius:6px;object-fit:contain;display:inline-block}
+
+/* Login page logo */
+.login-logo{width:48px;height:48px;border-radius:8px;object-fit:contain;display:inline-block}
+
+@media (max-width:900px){
+    .sidebar .logo .logo-img{width:22px;height:22px}
+    .login-logo{width:40px;height:40px}
+}
+.sidebar .sidebar-collapse{background:transparent;border:0;color:var(--muted);font-size:1.05rem;padding:.2rem .4rem;border-radius:6px}
+.nav-list{list-style:none;padding:0;margin:0;flex:1 1 auto;overflow:auto;padding-bottom:5.5rem}
+.nav-item{margin-bottom:.45rem}
+.nav-item a{display:flex;align-items:center;gap:.75rem;padding:.65rem .5rem;color:var(--accent);text-decoration:none;border-radius:8px;font-weight:600}
+.nav-item a .nav-icon{width:28px;height:28px;display:inline-flex;align-items:center;justify-content:center;color:var(--accent)}
+.nav-item a .nav-icon svg{width:20px;height:20px;stroke:currentColor;fill:none}
+.nav-item a:hover{background:rgba(0,0,0,0.04)}
+.nav-item a.active{background:var(--accent);color:#fff;box-shadow:0 6px 18px rgba(0,0,0,0.06);border-radius:10px}
+.nav-item a.active .nav-icon{color:#fff}
+
+.sidebar-backdrop{position:fixed;inset:0;background:rgba(0,0,0,0.36);z-index:38;opacity:0;pointer-events:none;transition:opacity .22s ease}
+.sidebar-backdrop.show{opacity:1;pointer-events:auto}
+
+.sidebar.collapsed .nav-item a{position:relative}
+.sidebar.collapsed .nav-item a::after{content: attr(data-label);position:absolute;left:100%;top:50%;transform:translateY(-50%);background:rgba(6,12,18,0.95);color:#fff;padding:.35rem .6rem;border-radius:6px;white-space:nowrap;font-size:.85rem;margin-left:10px;opacity:0;pointer-events:none;transition:opacity .12s ease,transform .12s ease;transform-origin:left center;z-index:60}
+.sidebar.collapsed .nav-item a:hover::after{opacity:1}
+
+.topbar-mobile{display:none;align-items:center;justify-content:space-between;padding:.5rem 1rem;background:linear-gradient(90deg, rgba(0,0,0,0.02), rgba(0,0,0,0.01));border-bottom:1px solid rgba(0,0,0,0.04)}
+.nav-toggle{background:transparent;border:0;font-size:1.4rem;padding:.4rem;border-radius:8px}
+.nav-toggle:hover{background:rgba(0,0,0,0.04);transform:translateY(-2px)}
+
+.user{display:flex;align-items:center;gap:.6rem}
+.avatar{width:40px;height:40px;background:linear-gradient(135deg,var(--accent),var(--accent-2));color:#fff;border-radius:10px;display:flex;align-items:center;justify-content:center;font-weight:700}
+.user-name{font-size:.97rem;font-weight:600}
+
+.sidebar-footer{margin-top:auto;padding-top:1rem;border-top:1px solid rgba(10,30,35,0.03);display:flex;flex-direction:column;align-items:flex-start;gap:.5rem;position:relative;z-index:60;background:transparent}
+.sidebar-footer .profile{display:flex;align-items:center;gap:.6rem}
+.sidebar-footer .profile-info{line-height:1}
+.sidebar-footer .profile-name{font-weight:700}
+.sidebar-footer .profile-role{font-size:.85rem;color:var(--muted)}
+.sidebar-footer .footer-actions{width:100%}
+.sidebar-footer .footer-actions .btn{display:block;width:100%;padding:.5rem .65rem;border-radius:8px;text-align:left}
+.sidebar-footer .footer-actions .logout-btn{display:flex;align-items:center;justify-content:center;gap:.4rem;padding:.4rem .5rem;border-radius:8px;border:1px solid rgba(0,0,0,0.06);background:transparent;color:var(--accent);font-weight:600;min-height:34px;font-size:.95rem}
+.sidebar-footer .footer-actions .logout-btn .logout-icon{display:inline-flex;align-items:center;justify-content:center}
+.sidebar-footer .footer-actions .logout-btn .logout-icon svg{width:16px;height:16px;stroke:currentColor;fill:none}
+.sidebar-footer .footer-actions .logout-btn .logout-label{display:inline-block}
+.sidebar.collapsed .logout-label{display:none}
+
+@media (max-width:900px){
+    .topbar-mobile{display:flex}
+    .sidebar{position:fixed;left:0;top:56px;bottom:0;z-index:40;background:#fff;transform:translateX(0);transition:transform .25s ease}
+    .sidebar.hidden{transform:translateX(-120%)}
+}

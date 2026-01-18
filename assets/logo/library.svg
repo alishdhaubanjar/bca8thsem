@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+  <!-- Polished open book icon: spine + left/right pages + subtle page lines -->
+  <path d="M8 16c8-3 20-4 24-4s16 1 24 4v32c-8-3-20-4-24-4s-16 1-24 4V16z" />
+  <!-- center fold / spine -->
+  <path d="M32 12v40" />
+  <!-- left page inner lines -->
+  <path d="M14 22c6-2.3 12-3 18-3" stroke-opacity="0.95" />
+  <path d="M14 28c6-2.3 12-3 18-3" stroke-opacity="0.6" />
+  <!-- right page inner lines -->
+  <path d="M50 22c-6-2.3-12-3-18-3" stroke-opacity="0.95" />
+  <path d="M50 28c-6-2.3-12-3-18-3" stroke-opacity="0.6" />
+</svg>

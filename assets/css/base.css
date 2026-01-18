@@ -1,0 +1,10 @@
+:root{
+    --bg: #fbfbfb;
+    --accent: #111111;
+    --accent-2: #2b2b2b;
+    --accent-3: #4b4b4b;
+    --card: #ffffff;
+    --muted: #6b6b6b;
+    --muted-2: #9a9a9a;
+    --glass: rgba(255,255,255,0.7);
+}
